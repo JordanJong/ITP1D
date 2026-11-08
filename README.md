@@ -18,12 +18,6 @@ Project B1. A webapp to calculate the total price of tickets.
 See Slides 28 - 30.
 The visitor enters the number of adults, children and selects the type of ticket, and the webapp displays the total price.
 
-# Requirement
-For a recommendation app, the user just needs to select the preferences from a list of categories, and the app should display the attractions that corresponds to those preferences. 
-
-# Additional 
-For a recommendation app, you can come up with additional preferences features or information e.g. paid vs unpaid, suggested amount of time, provide a possible itinerary, anything else you can think of.
-
 # How to Score
 Show the following good programming practices in your code, such as but not limited to: 
 Easy-to-read code - meaningful variable names, short statements, using functions for commonly used tasks 
