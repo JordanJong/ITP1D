@@ -59,10 +59,10 @@ Begin with a 3-min talk. Using some of your slides as a visual aid, give a short
 The 7 min Q&A follows. This will be about your code and any other aspect of the project. Questions may be directed to the whole team or to a particular team member. 
 This is to be treated as an exam. Attendance is compulsory and you must be punctual. All members of the team must be present. Absences can only be excused by a university LOA and you must inform your instructor promptly.  
 
-#Rubrics
+# Rubrics
 <img width="1366" height="752" alt="image" src="https://github.com/user-attachments/assets/4ead0fa2-8c87-448b-b093-dbdaf3614244" />
 
-#Constrains
+# Constrains
 <img width="1297" height="700" alt="image" src="https://github.com/user-attachments/assets/5992859b-8eb7-419f-8777-0c8797d772e9" />
 <img width="1350" height="700" alt="image" src="https://github.com/user-attachments/assets/d3c2e8e2-5b7a-4737-99fe-5511d28774bf" />
 
