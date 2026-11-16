@@ -1,7 +1,7 @@
 import streamlit as st 
-
 ## The logic for the calculation is stored in functions in mylibrary.py 
 import mylibrary
+
 
 ## User Interface ---------------------------------------------------------------------
 ## This file shows you streamlit code for two parts.
@@ -40,23 +40,29 @@ st.write("Ticket Type Selected: ", ticket_type)
 ## 3) call the functions in mylibrary.py to get the result
 ## 4) display the outcome in a streamlit table using a python dictionary 
 ## ------------------------------------------------------------------------------------ 
+display_discount = "No Discount Applied"
 if st.button('Get Total'):
     st.write('Calculating Your Total ...')
-
     adults = st.session_state.adults
     children = st.session_state.children 
     rental = st.session_state.rental 
-
     adults_price, children_price = mylibrary.calculate_total(adults,children)
     guides_cost = mylibrary.audio_guides(st.session_state.rental)
 
     total_price = adults_price + children_price + guides_cost
 
+    if mylibrary.off_peak_discount(ticket_type, total_price):
+        total_price, discount_applied = mylibrary.off_peak_discount(ticket_type, total_price)
+        if discount_applied:
+            display_discount = "10% Off-Peak Discount Applied"
+
     data = {"Total Price for Adults": adults_price,
             "Total Price for Children": children_price, 
-            "ticket_type": ticket_type,
-            "audio_guides cost": guides_cost,
+            "ticket type": ticket_type,
+            "audio guides cost": guides_cost,
+            "Discount": display_discount,
             "Total you have to pay": total_price
+
             }
 
     st.table(data)
