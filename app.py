@@ -1,7 +1,7 @@
 import streamlit as st 
 ## The logic for the calculation is stored in functions in mylibrary.py 
 import mylibrary
-
+import time
 
 ## User Interface ---------------------------------------------------------------------
 ## This file shows you streamlit code for two parts.
@@ -21,9 +21,28 @@ import mylibrary
 
 
 st.write("Tales of Lanfang Tickets")
-st.number_input("Number of adults", min_value=0, max_value=10, step=1, key="adults")
+
+ticket_info = {":material/people: Adult Ticket": "$10 per ticket",
+               ":material/child_care: Child Ticket": "$5 per ticket",
+                ":material/headphones: Audio Guide Rental": "$3 per item",
+}
+
+st.table(ticket_info)
+
+st.divider()
+
+st.write("Current Promotions")
+
+discount_info = {":material/devices: Off-Peak Discount": "10% discount on off-peak tickets",
+                 ":material/inventory: Group Discount": "Bundle price of $20 for 2 peak adult tickets and 1 peak child ticket and $18 for off peak tickets",
+                 ":material/money: Bundle Price": "One adult ticket with one audio guide available for only $11.50!",
+            }
+
+st.sidebar.table(discount_info)
+
+st.number_input("Number of adults", min_value=0, max_value=10, step=1, key="adults") 
 st.number_input("Number of children", min_value=0, max_value=10, step=1, key="children")
-st.slider("How many audio guides do you want to rent?", min_value=0, max_value=3, step=1, key="rental")
+st.slider("How many audio guides do you want to rent? (Maximum 3)", min_value=0, max_value=3, step=1, key="rental")
 
 ## Code is written here to show you how a radio button works
 ticket_type = st.radio( 
@@ -41,30 +60,53 @@ st.write("Ticket Type Selected: ", ticket_type)
 ## 4) display the outcome in a streamlit table using a python dictionary 
 ## ------------------------------------------------------------------------------------ 
 display_discount = "No Discount Applied"
+
 if st.button('Get Total'):
-    st.write('Calculating Your Total ...')
-    adults = st.session_state.adults
-    children = st.session_state.children 
-    rental = st.session_state.rental 
-    adults_price, children_price = mylibrary.calculate_total(adults,children)
-    guides_cost = mylibrary.audio_guides(st.session_state.rental)
+    if st.session_state.adults == 0 and st.session_state.children == 0:
+        st.warning("Please key in at least 1 adult or child ticket!")
+    else:
+        with st.status("Calculating Your Total ...", expanded=False) as status:
+            time.sleep(1)
+        adults = st.session_state.adults
+        children = st.session_state.children 
+        rental = st.session_state.rental 
+        adults_price, children_price = mylibrary.calculate_total(adults,children)
+        guides_cost = mylibrary.audio_guides(st.session_state.rental)
 
-    total_price = adults_price + children_price + guides_cost
+        base_price = adults_price + children_price + guides_cost
 
-    if mylibrary.off_peak_discount(ticket_type, total_price):
-        total_price, discount_applied = mylibrary.off_peak_discount(ticket_type, total_price)
-        if discount_applied:
-            display_discount = "10% Off-Peak Discount Applied"
+        discount_functions = [
+            mylibrary.group_discount,
+            mylibrary.bundle_price,
+            mylibrary.off_peak_discount,
+        ]
 
-    data = {"Total Price for Adults": adults_price,
-            "Total Price for Children": children_price, 
-            "ticket type": ticket_type,
-            "audio guides cost": guides_cost,
-            "Discount": display_discount,
-            "Total you have to pay": total_price
+        applied_discounts = []
 
-            }
+        best_price = base_price
+        display_discount = "No Discount Applied"
 
-    st.table(data)
+        for functions in discount_functions:
+            total_price, message, applied = functions(
+                adults, children, rental, ticket_type, base_price
+            )
+            if applied and total_price < best_price:
+                best_price = total_price
+                display_discount = message
+        if display_discount != "No Discount Applied":
+            st.toast(f"Best Discount Applied: {display_discount}")
+
+        data = {"Total Price for Adults": adults_price,
+                "Total Price for Children": children_price, 
+                "ticket type": ticket_type,
+                "audio guides cost": guides_cost,
+                "Discount": display_discount,
+                "Total you have to pay": best_price
+
+                }
+        
+
+        st.table(data)
+        status.update(label="Done! Please see your total below.", state="complete")
 else:
     st.write('Please Key In The Quantity')

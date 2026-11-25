@@ -16,22 +16,30 @@ def audio_guides(items):
     PRICE_PER_ITEM = 3
     return items * PRICE_PER_ITEM
 
-def off_peak_discount(ticket_type, total_price):  ##If user selected off-peak ticket, apply 10% discount to the total price
-    if ticket_type == "Off-Peak":
-        discount = 0.1 * total_price
-        return total_price - discount, True 
-    else:
-        return total_price, False
+def off_peak_discount(adults, children, items, ticket_type, total_price):
+    if ticket_type == "Off-Peak" and total_price > 0:
+        total_price = total_price * 0.9
+        return total_price, "10% Off-Peak Discount Applied", True
+    return total_price, "", False
 
-def group_discount(adults, children):             ## If user buys 2 adult tickets and 1 child ticket, apply a bundle price of $20
-    if adults >= 2 and children >= 1:
-        return 20
-    elif adults >= 5:                             ##If more than 5 adults tickets, priced it at $40
-        return 40
+def group_discount(adults, children, items, ticket_type, total_price):
+    # Check the bigger bundle first!
+    if adults >= 5:
+        # Regular price for 5 adults is $50 -> bundle is $40 (saves $10)
+        savings = (5 * 10) - 40
+        return total_price - savings, "5-Adult Group Bundle ($40) Applied", True
+    elif adults >= 2 and children >= 1:
+        # Regular price for 2 adults + 1 child is $25 -> bundle is $20 (saves $5)
+        savings = (2 * 10 + 1 * 5) - 20
+        return total_price - savings, "Family Group Bundle ($20) Applied", True
+    return total_price, "", False
 
-def bundle_price(adults,items):                 ## One adult + one audio guide = $11.50
+def bundle_price(adults, children, items, ticket_type, total_price):
     if adults >= 1 and items >= 1:
-        return 11.5
+        # Regular price for 1 adult + 1 audio guide is $13 -> bundle is $11.50 (saves $1.50)
+        savings = (10 + 3) - 11.50
+        return total_price - savings, "Adult + Audio Guide Bundle ($11.50) Applied", True
+    return total_price, "", False
 
 
 
