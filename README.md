@@ -73,9 +73,4 @@ This is to be treated as an exam. Attendance is compulsory and you must be punct
 3) ~~Group discounts (added to mylibrary.py)~~
 4) ~~Add a table to display all the available discounts~~
 
-# Features to be add/added
-1) ~~Give 10 percent discount to off-peak tickets (added)~~
-2) Bundle tickets (1 Adult + Audio guide) (added to mylibrary.py)
-3) Group discounts (added to mylibrary.py)
-4) Add a table to display all the available discounts
 
