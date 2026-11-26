@@ -20,25 +20,23 @@ import time
 ## ------------------------------------------------------------------------------------
 
 
-st.write("Tales of Lanfang Tickets")
+st.write("Tales of Lanfang Tickets") 
 
-ticket_info = {":material/people: Adult Ticket": "$10 per ticket",
+ticket_info = {":material/people: Adult Ticket": "$10 per ticket", ##Display the ticket information in a table
                ":material/child_care: Child Ticket": "$5 per ticket",
                 ":material/headphones: Audio Guide Rental": "$3 per item",
 }
 
-st.table(ticket_info)
+st.table(ticket_info) 
 
-st.divider()
+st.divider() ##Line
 
-st.write("Current Promotions")
-
-discount_info = {":material/devices: Off-Peak Discount": "10% discount on off-peak tickets",
+discount_info = {":material/devices: Off-Peak Discount": "10% discount on off-peak tickets",                ##Display the discount information in a table
                  ":material/inventory: Group Discount": "Bundle price of $20 for 2 peak adult tickets and 1 peak child ticket (Regular price is $25)",
                  ":material/money: Bundle Price": "One adult ticket with one audio guide available for only $11.50!",
             }
 
-st.sidebar.table(discount_info)
+st.sidebar.table(discount_info) ##Display the discount information in a table on the sidebar
 
 st.number_input("Number of adults", min_value=0, max_value=10, step=1, key="adults") 
 st.number_input("Number of children", min_value=0, max_value=10, step=1, key="children")
@@ -59,7 +57,6 @@ st.write("Ticket Type Selected: ", ticket_type)
 ## 3) call the functions in mylibrary.py to get the result
 ## 4) display the outcome in a streamlit table using a python dictionary 
 ## ------------------------------------------------------------------------------------ 
-display_discount = "No Discount Applied"
 
 if st.button('Get Total'):
     if st.session_state.adults == 0 and st.session_state.children == 0:
@@ -75,28 +72,35 @@ if st.button('Get Total'):
 
         base_price = adults_price + children_price + guides_cost
 
-        discount_functions = [
+        ## Discount Functions -------------------------------------------------------------------------
+        ## Shows you the code to 
+        ## 1) store all the discount functions in a list (since they all take in the same parameters and return the same number of values)
+        ## 2) loop through all the discount functions to and compare the total price after applying each discount to get the best price (lowest price) to prevent discount stacking
+        ## 3) display the best discount applied in a pop up notification if any discount is applied
+        ## ------------------------------------------------------------------------------------
+
+        discount_functions = [                  ##List containing all the discount functions 
             mylibrary.group_discount,
             mylibrary.bundle_price,
             mylibrary.off_peak_discount,
         ]
 
-        applied_discounts = []
+        applied_discounts = [] ##List to store the applied discounts
 
         best_price = base_price
-        display_discount = "No Discount Applied"
+        display_discount = "No Discount Applied"  ##Default message if no discount is applied
 
-        for functions in discount_functions:
+        for functions in discount_functions:   ##Loop all functions since they all take in the same parameters and return the same number of values
             total_price, message, applied = functions(
                 adults, children, rental, ticket_type, base_price
             )
-            if applied and total_price < best_price:
+            if applied and total_price < best_price:  ##If discount is applied and if it is lower than best price (take the most discounted price to prevent discount stacking)
                 best_price = total_price
                 display_discount = message
-        if display_discount != "No Discount Applied":
-            st.toast(f"Best Discount Applied: {display_discount}")
+        if display_discount != "No Discount Applied":    ##If any discount is applied
+            st.toast(f"Best Discount Applied: {display_discount}")  ##Pop up notification to show the best discount applied if any discount is applied
 
-        data = {"Total Price for Adults": adults_price,
+        data = {"Total Price for Adults": adults_price, 
                 "Total Price for Children": children_price, 
                 "ticket type": ticket_type,
                 "audio guides cost": guides_cost,
