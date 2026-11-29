@@ -33,6 +33,7 @@ st.divider() ##Line
 
 discount_info = {":material/devices: Off-Peak Discount": "10% discount on off-peak tickets",                ##Display the discount information in a table
                  ":material/inventory: Group Discount": "Bundle price of $20 for 2 peak adult tickets and 1 peak child ticket (Regular price is $25)",
+                 ":material/savings: Bundle Price": "Five peak adult tickets for $40 (Regular price is $50)",
                  ":material/money: Bundle Price": "One adult ticket with one audio guide available for only $11.50!",
             }
 
