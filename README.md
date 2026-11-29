@@ -1,3 +1,7 @@
+# User Guide
+run app.py in your IDE
+run command python run app.py in your terminal (must be in the same folder)
+
 # Screnario 
 You are the owner of a popular theme park. 
 
